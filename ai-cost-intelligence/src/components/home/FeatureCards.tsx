@@ -83,7 +83,7 @@ export function FeatureCards() {
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
             className={`font-mono text-[10.5px] tracking-[0.22em] uppercase mb-4 ${
-              isDark ? "text-white/25" : "text-black/28"
+              isDark ? "text-white/80" : "text-black/60"
             }`}
           >
             Section 01 — Overview
@@ -107,7 +107,7 @@ export function FeatureCards() {
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
             className={`text-[14px] sm:text-[14.5px] leading-[1.8] max-w-[480px] mx-auto ${
-              isDark ? "text-white/40" : "text-black/45"
+              isDark ? "text-white/90" : "text-black/75"
             }`}
           >
             Precise token accounting and cost projection across all
@@ -142,7 +142,7 @@ export function FeatureCards() {
               <div className="flex flex-col gap-2">
                 <span
                   className={`font-mono text-[10px] tracking-[0.22em] uppercase ${
-                    isDark ? "text-white/25" : "text-black/28"
+                    isDark ? "text-white/80" : "text-black/60"
                   }`}
                 >
                   {card.label}
@@ -171,8 +171,8 @@ export function FeatureCards() {
                     <span
                       className={`mt-[1px] shrink-0 w-4 h-4 flex items-center justify-center rounded-full border ${
                         isDark
-                          ? "border-white/20 text-white/50"
-                          : "border-black/15 text-black/40"
+                          ? "border-white/20 text-white/80"
+                          : "border-black/15 text-black/90"
                       }`}
                     >
                       <svg
@@ -190,7 +190,7 @@ export function FeatureCards() {
 
                     <span
                       className={`text-[13.5px] leading-[1.6] ${
-                        isDark ? "text-white/55" : "text-black/55"
+                        isDark ? "text-white/80" : "text-black/80"
                       }`}
                     >
                       {item}

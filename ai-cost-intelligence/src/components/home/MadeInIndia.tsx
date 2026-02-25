@@ -45,7 +45,7 @@ export const MadeInIndia = () => {
 
           <h3
             className={`font-mono text-[10px] tracking-[0.3em] uppercase font-semibold ${
-              isDark ? "text-white/30" : "text-black/35"
+              isDark ? "text-white/60" : "text-black/65"
             }`}
           >
             Mission Engineering
@@ -60,7 +60,7 @@ export const MadeInIndia = () => {
 
         <p
           className={`text-[14px] leading-relaxed max-w-[460px] ${
-            isDark ? "text-white/25" : "text-black/30"
+            isDark ? "text-white/80" : "text-black/60"
           }`}
         >
           Engineered with precision to simplify AI economics for the global

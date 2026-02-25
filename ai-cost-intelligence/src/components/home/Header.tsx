@@ -24,15 +24,9 @@ import {
 } from "lucide-react";
 import gsap from "gsap";
 import Link from "next/link";
+import { signOut, useSession } from "next-auth/react";
 
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import {
   Sheet,
   SheetContent,
@@ -40,14 +34,7 @@ import {
   SheetTitle,
   SheetClose,
 } from "@/components/ui/sheet";
-import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 
 import { useTheme } from "@/context/ThemeContext";
 import type { AppTheme } from "@/context/ThemeContext";
@@ -113,7 +100,7 @@ function HoverDropdown({
       <button
         className={`
           flex items-center gap-1.5 px-3 h-9 rounded-md text-sm font-medium
-          transition-colors duration-150 cursor-pointer
+          transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer
           ${theme.navLinkText} ${theme.navLinkHover}
         `}
       >
@@ -153,6 +140,55 @@ function HoverDropdown({
   );
 }
 
+function HoverPanel({
+  trigger,
+  children,
+  width = "w-52",
+  align = "left",
+  theme,
+}: {
+  trigger: React.ReactNode;
+  children: React.ReactNode;
+  width?: string;
+  align?: "left" | "right";
+  theme: AppTheme;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+  const leaveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
+
+  const onEnter = () => {
+    clearTimeout(leaveTimer.current);
+    setIsOpen(true);
+  };
+
+  const onLeave = () => {
+    leaveTimer.current = setTimeout(() => setIsOpen(false), 120);
+  };
+
+  return (
+    <div className="relative" onMouseEnter={onEnter} onMouseLeave={onLeave}>
+      {trigger}
+      <div
+        className={`
+          absolute top-[calc(100%+10px)] z-50 ${width}
+          ${align === "right" ? "right-0" : "left-0"}
+          ${theme.dropdownPanel}
+          transform-gpu transition-all duration-200 ease-out origin-top
+          ${
+            isOpen
+              ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
+              : "opacity-0 -translate-y-2 scale-95 pointer-events-none"
+          }
+        `}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
 /* ── Plain nav link (no dropdown) ────────────────────────────────── */
 function NavLink({
   href,
@@ -167,7 +203,7 @@ function NavLink({
 }) {
   const cls = `
     flex items-center gap-1.5 px-3 h-9 rounded-md text-sm font-medium
-    transition-colors duration-150 cursor-pointer
+    transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer
     ${theme.navLinkText} ${theme.navLinkHover}
   `;
 
@@ -188,42 +224,40 @@ function NavLink({
 /* ── Header ───────────────────────────────────────────────────────── */
 export function Header() {
   const headerRef = useRef<HTMLElement>(null);
+  const hasAnimatedRef = useRef(false);
   const [mobileModelsOpen, setMobileModelsOpen] = useState(false);
   const [mobileDocsOpen, setMobileDocsOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const { selectedCurrency, setSelectedCurrency } = useCurrency();
   const { isDark, toggleTheme, theme } = useTheme();
+  const { data: session, status } = useSession();
+  const isAuthenticated = status === "authenticated";
+  const isReady = status !== "loading";
+  const user = session?.user;
+  const displayName = user?.name || "Account";
+  const displayEmail = user?.email || "No email";
+  const headerActionMotion = "transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0";
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    if (!headerRef.current || hasAnimatedRef.current) return;
+    hasAnimatedRef.current = true;
 
-  useEffect(() => {
-    if (headerRef.current) {
-      gsap.from(headerRef.current, {
-        duration: 0.8,
-        y: -100,
-        opacity: 0,
-        ease: "power3.out",
-      });
-    }
+    gsap.fromTo(
+      headerRef.current,
+      { y: -24, opacity: 0 },
+      {
+        duration: 0.55,
+        y: 0,
+        opacity: 1,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+      },
+    );
   }, []);
 
   return (
     <header
       ref={headerRef}
-      className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${
-        isScrolled
-          ? isDark
-            ? "bg-[#0c0c0c]/70 backdrop-blur-md"
-            : "bg-white/70 backdrop-blur-md"
-          : theme.headerBg
-      } ${theme.borderMuted}`}
+      className={`z-50 border-b transition-all duration-300 ${theme.headerBg} ${theme.borderMuted}`}
     >
       <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
         {/* ── Logo ── */}
@@ -251,6 +285,9 @@ export function Header() {
           <NavLink href="/compare" theme={theme}>
             Compare
           </NavLink>
+          <NavLink href="/about" theme={theme}>
+            About
+          </NavLink>
 
           <HoverDropdown
             label="Models"
@@ -264,62 +301,57 @@ export function Header() {
             width="w-60"
             theme={theme}
           />
-
-          <div className="ml-2">
-            <WorkflowModal />
-          </div>
         </nav>
 
         {/* ── Desktop Right ── */}
         <div className="hidden lg:flex items-center gap-1">
-          <NavLink href="/changelog" theme={theme}>
+          {/* <NavLink href="/changelog" theme={theme}>
             Changelog
           </NavLink>
           <NavLink href="https://github.com" external theme={theme}>
             GitHub <ExternalLink className="w-3 h-3" />
-          </NavLink>
+          </NavLink> */}
 
           {/* Currency Rate Indicator */}
           {selectedCurrency.code !== "USD" && (
             <div
-              className={`hidden xl:flex items-center px-3 font-mono text-[10px] tracking-wider uppercase opacity-60 ${theme.textPrimary}`}
+              className={`hidden xl:flex items-center px-3 font-mono text-[10px] tracking-wider uppercase opacity-80 ${theme.textPrimary}`}
             >
               1 USD = {selectedCurrency.rate.toFixed(2)} {selectedCurrency.code}
             </div>
           )}
 
           {/* Currency Selector */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="sm"
-                className={`h-9 gap-2 px-3 font-medium ${theme.navLinkText} ${theme.navLinkHover}`}
+          <HoverPanel
+            align="right"
+            width="w-48"
+            theme={theme}
+            trigger={
+              <button
+                type="button"
+                className={`h-9 flex items-center gap-2 px-3 font-medium rounded-md text-sm ${headerActionMotion} ${theme.navLinkText} ${theme.navLinkHover}`}
                 suppressHydrationWarning
               >
                 <Globe className="w-3.5 h-3.5 opacity-60" />
                 <span>{selectedCurrency.code}</span>
                 <ChevronDown className="w-3 h-3 opacity-60" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="end"
-              className={`w-48 ${theme.dropdownPanel}`}
-            >
-              {currencies.map((c) => (
-                <DropdownMenuItem
-                  key={c.code}
-                  className={`flex items-center justify-between ${theme.dropdownItem}`}
-                  onClick={() => setSelectedCurrency(c)}
-                >
-                  <span>{c.label}</span>
-                  {selectedCurrency.code === c.code && (
-                    <div className="w-1 h-1 rounded-full bg-current" />
-                  )}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+              </button>
+            }
+          >
+            {currencies.map((c) => (
+              <button
+                key={c.code}
+                type="button"
+                className={`w-full flex items-center justify-between ${theme.dropdownItem}`}
+                onClick={() => setSelectedCurrency(c)}
+              >
+                <span>{c.label}</span>
+                {selectedCurrency.code === c.code && (
+                  <div className="w-1 h-1 rounded-full bg-current" />
+                )}
+              </button>
+            ))}
+          </HoverPanel>
 
           <div className={`h-6 w-px mx-1 ${theme.separatorMuted}`} />
           <Button
@@ -340,30 +372,27 @@ export function Header() {
           <div className={`h-6 w-px mx-1 ${theme.separatorMuted}`} />
 
           {/* Auth */}
-          {!isLoggedIn ? (
+          {!isReady ? (
+            <div className="h-9 w-24 rounded-lg bg-muted/50" />
+          ) : !isAuthenticated ? (
             <div className="flex items-center gap-2">
-              <Button
-                variant="ghost"
-                onClick={() => setIsLoggedIn(true)}
-                className={`px-3 h-9 text-sm font-medium ${theme.navLinkText} ${theme.navLinkHover}`}
-              >
-                Login
+              <Button asChild variant="ghost" className={`px-3 h-9 text-sm font-medium ${headerActionMotion} ${theme.navLinkText} ${theme.navLinkHover}`}>
+                <Link href="/auth/login">Login</Link>
               </Button>
-              <Button
-                variant="primary"
-                onClick={() => setIsLoggedIn(true)}
-                className="h-9 px-4"
-              >
-                Sign Up
+              <Button asChild variant="primary" className={`h-9 px-4 ${headerActionMotion}`}>
+                <Link href="/auth/register">Sign Up</Link>
               </Button>
             </div>
           ) : (
             /* Profile dropdown — click is fine here */
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="outline"
-                  className={`gap-2 px-3 py-1.5 border ${theme.borderMuted} ${theme.textPrimary}`}
+            <HoverPanel
+              align="right"
+              width="w-56"
+              theme={theme}
+              trigger={
+                <button
+                  type="button"
+                  className={`gap-2 px-3 py-1.5 border rounded-xl h-9 inline-flex items-center ${headerActionMotion} ${theme.borderMuted} ${theme.textPrimary}`}
                   suppressHydrationWarning
                 >
                   <Avatar className={`w-6 h-6 border ${theme.borderPrimary}`}>
@@ -373,49 +402,41 @@ export function Header() {
                       <User className="w-3.5 h-3.5" />
                     </AvatarFallback>
                   </Avatar>
-                  <span className="text-sm font-medium">Account</span>
+                  <span className="text-sm font-medium">{displayName}</span>
                   <ChevronDown className="w-3.5 h-3.5" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="end"
-                sideOffset={10}
-                className={`w-56 ${theme.dropdownPanel}`}
+                </button>
+              }
+            >
+              <div
+                className={`px-3 py-3 border-b ${theme.borderMuted} ${theme.userInfoBg}`}
               >
-                <div
-                  className={`px-3 py-3 border-b ${theme.borderMuted} ${theme.userInfoBg}`}
+                <p className={`text-sm font-bold ${theme.textPrimary}`}>
+                  {displayName}
+                </p>
+                <p className={`text-xs ${theme.textMuted}`}>{displayEmail}</p>
+              </div>
+              {profileItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`flex items-center gap-2.5 ${theme.dropdownItem}`}
                 >
-                  <p className={`text-sm font-bold ${theme.textPrimary}`}>
-                    John Doe
-                  </p>
-                  <p className={`text-xs ${theme.textMuted}`}>
-                    john@example.com
-                  </p>
-                </div>
-                {profileItems.map((item) => (
-                  <DropdownMenuItem
-                    key={item.href}
-                    asChild
-                    className={`flex items-center gap-2.5 ${theme.dropdownItem}`}
-                  >
-                    <Link href={item.href}>
-                      <item.icon className="w-4 h-4" />
-                      {item.label}
-                    </Link>
-                  </DropdownMenuItem>
-                ))}
-                <DropdownMenuSeparator
-                  className={`my-1 h-px ${theme.separatorMuted}`}
-                />
-                <DropdownMenuItem
-                  onClick={() => setIsLoggedIn(false)}
-                  className={theme.dropdownItemDanger}
-                >
+                  <item.icon className="w-4 h-4" />
+                  {item.label}
+                </Link>
+              ))}
+              <div className={`my-1 h-px ${theme.separatorMuted}`} />
+              <button
+                type="button"
+                onClick={() => signOut({ callbackUrl: "/" })}
+                className={`w-full text-left ${theme.dropdownItemDanger}`}
+              >
+                <span className="flex items-center gap-2.5">
                   <LogOut className="w-4 h-4" />
                   Logout
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+                </span>
+              </button>
+            </HoverPanel>
           )}
         </div>
 
@@ -592,7 +613,7 @@ export function Header() {
               <div className={`my-2 h-px ${theme.separatorMuted}`} />
               <div className="px-3 py-1">
                 <p
-                  className={`text-[10px] font-mono tracking-widest uppercase mb-2 opacity-40 ${theme.textPrimary}`}
+                  className={`text-[10px] font-mono tracking-widest uppercase mb-2 opacity-70 ${theme.textPrimary}`}
                 >
                   Currency
                 </p>
@@ -616,7 +637,7 @@ export function Header() {
                 </div>
                 {selectedCurrency.code !== "USD" && (
                   <p
-                    className={`mt-3 font-mono text-[9px] tracking-wider uppercase opacity-40 ${theme.textPrimary}`}
+                    className={`mt-3 font-mono text-[9px] tracking-wider uppercase opacity-70 ${theme.textPrimary}`}
                   >
                     Rate: 1 USD = {selectedCurrency.rate.toFixed(2)}{" "}
                     {selectedCurrency.code}
@@ -641,24 +662,18 @@ export function Header() {
               <div className={`my-2 h-px ${theme.separatorMuted}`} />
 
               {/* Auth */}
-              {!isLoggedIn ? (
+              {!isReady ? (
+                <div className="h-9 w-full rounded-lg bg-muted/50" />
+              ) : !isAuthenticated ? (
                 <div className="flex flex-col gap-2">
                   <SheetClose asChild>
-                    <Button
-                      variant="ghost"
-                      onClick={() => setIsLoggedIn(true)}
-                      className={`justify-start px-3 h-9 text-sm font-medium ${theme.navLinkText} ${theme.navLinkHover}`}
-                    >
-                      Login
+                    <Button asChild variant="ghost" className={`justify-start px-3 h-9 text-sm font-medium ${theme.navLinkText} ${theme.navLinkHover}`}>
+                      <Link href="/auth/login">Login</Link>
                     </Button>
                   </SheetClose>
                   <SheetClose asChild>
-                    <Button
-                      variant="primary"
-                      onClick={() => setIsLoggedIn(true)}
-                      className="w-full h-9"
-                    >
-                      Sign Up
+                    <Button asChild variant="primary" className="w-full h-9">
+                      <Link href="/auth/register">Sign Up</Link>
                     </Button>
                   </SheetClose>
                 </div>
@@ -674,10 +689,10 @@ export function Header() {
                     </Avatar>
                     <div>
                       <p className={`text-sm font-bold ${theme.textPrimary}`}>
-                        John Doe
+                        {displayName}
                       </p>
                       <p className={`text-xs ${theme.textMuted}`}>
-                        john@example.com
+                        {displayEmail}
                       </p>
                     </div>
                   </div>
@@ -697,7 +712,7 @@ export function Header() {
                   <SheetClose asChild>
                     <Button
                       variant="ghost"
-                      onClick={() => setIsLoggedIn(false)}
+                      onClick={() => signOut({ callbackUrl: "/" })}
                       className={`w-full justify-start gap-2.5 px-3 h-9 text-sm font-medium ${theme.textDanger} hover:bg-red-600 hover:text-white`}
                     >
                       <LogOut className="w-4 h-4" />

@@ -75,7 +75,7 @@ export const Footer = () => {
 
             <p
               className={`text-[13px] leading-[1.6] mb-8 max-w-[200px] ${
-                isDark ? "text-white/40" : "text-black/45"
+                isDark ? "text-white/90" : "text-black/75"
               }`}
             >
               Deterministic AI prompt and cost intelligence utility.
@@ -83,7 +83,7 @@ export const Footer = () => {
 
             <span
               className={`font-mono text-[10px] tracking-[0.14em] uppercase ${
-                isDark ? "text-white/20" : "text-black/25"
+                isDark ? "text-white/80" : "text-black/60"
               }`}
             >
               © 2026 cost-intel.ai
@@ -95,7 +95,7 @@ export const Footer = () => {
             <div key={group.title}>
               <h4
                 className={`font-mono text-[10px] tracking-[0.22em] uppercase mb-6 ${
-                  isDark ? "text-white/25" : "text-black/30"
+                  isDark ? "text-white/80" : "text-black/60"
                 }`}
               >
                 {group.title}
@@ -107,8 +107,8 @@ export const Footer = () => {
                       href={link.href}
                       className={`text-[13.5px] transition-colors duration-200 ${
                         isDark
-                          ? "text-white/45 hover:text-white"
-                          : "text-black/50 hover:text-black"
+                          ? "text-white/90 hover:text-white"
+                          : "text-black/75 hover:text-black"
                       }`}
                     >
                       {link.label}
@@ -128,7 +128,7 @@ export const Footer = () => {
         >
           <p
             className={`font-mono text-[11px] tracking-wide ${
-              isDark ? "text-white/20" : "text-black/25"
+              isDark ? "text-white/80" : "text-black/60"
             }`}
           >
             Experimental tools · Verified pricing data · No prompt history

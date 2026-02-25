@@ -8,6 +8,7 @@ import { useTheme } from "@/context/ThemeContext";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { WorkflowModal } from "@/components/home/WorkflowModal";
 
 import { useCurrency } from "@/context/CurrencyContext";
 
@@ -109,6 +110,9 @@ export const Hero = () => {
               AI Cost Intelligence
             </Badge>
           </div>
+          <div className="ml-2">
+            <WorkflowModal />
+          </div>
 
           <h1
             className={`h-headline text-[2.8rem] sm:text-[3.5rem] lg:text-[4.15rem] font-bold leading-[1.04] tracking-[-0.035em] ${theme.heroHeading}`}
@@ -184,7 +188,7 @@ export const Hero = () => {
                     <div className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
                   </div>
 
-                  <span className="font-mono text-[10px] tracking-[0.18em] uppercase ml-1 text-black/70">
+                  <span className="font-mono text-[10px] tracking-[0.18em] uppercase ml-1 text-black/90">
                     cost-estimate.json
                   </span>
 
@@ -198,7 +202,7 @@ export const Hero = () => {
                       }}
                       className="w-1.5 h-1.5 rounded-full bg-emerald-500"
                     />
-                    <span className="font-mono text-[9px] tracking-widest uppercase text-black/60">
+                    <span className="font-mono text-[9px] tracking-widest uppercase text-black/85">
                       live
                     </span>
                   </div>
@@ -211,7 +215,7 @@ export const Hero = () => {
                       key={m.label}
                       className="bg-white px-6 py-5 border border-black/5"
                     >
-                      <p className="font-mono text-[10px] tracking-[0.16em] uppercase mb-2 text-black/60">
+                      <p className="font-mono text-[10px] tracking-[0.16em] uppercase mb-2 text-black/85">
                         {m.label}
                       </p>
                       <p className="font-mono text-[1.6rem] font-light tabular-nums leading-none text-black">
@@ -225,7 +229,7 @@ export const Hero = () => {
 
                 {/* Breakdown */}
                 <div className="px-6 py-5 border-t border-black/10">
-                  <p className="font-mono text-[9px] tracking-[0.2em] uppercase mb-4 text-black/60">
+                  <p className="font-mono text-[9px] tracking-[0.2em] uppercase mb-4 text-black/85">
                     Breakdown
                   </p>
 
@@ -235,7 +239,7 @@ export const Hero = () => {
                         key={b.key}
                         className="flex items-center justify-between"
                       >
-                        <span className="font-mono text-[11px] tracking-wide text-black/70">
+                        <span className="font-mono text-[11px] tracking-wide text-black/90">
                           {b.key}
                         </span>
                         <span className="font-mono text-[11px] tabular-nums text-black">
@@ -250,7 +254,7 @@ export const Hero = () => {
 
                 {/* Footer */}
                 <div className="flex items-center justify-between px-6 py-3.5 border-t border-black/10 bg-white">
-                  <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-black/60">
+                  <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-black/85">
                     Model
                   </span>
                   <span className="font-mono text-[10px] tracking-wider text-black">

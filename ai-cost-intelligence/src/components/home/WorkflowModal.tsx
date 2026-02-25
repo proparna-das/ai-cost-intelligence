@@ -86,8 +86,8 @@ export function WorkflowModal() {
 
   const bgClass = isDark ? "bg-[#080808]" : "bg-slate-50";
   const borderClass = isDark ? "border-white/10" : "border-black/10";
-  const textMuted = isDark ? "text-white/40" : "text-black/40";
-  const textSubtle = isDark ? "text-white/70" : "text-black/70";
+  const textMuted = isDark ? "text-white/70" : "text-black/70";
+  const textSubtle = isDark ? "text-white/80" : "text-black/80";
 
   return (
     <Dialog
@@ -305,7 +305,7 @@ export function WorkflowModal() {
                   exit={{ opacity: 0 }}
                   className="w-full max-w-3xl"
                 >
-                  <div className="text-xs uppercase tracking-widest opacity-50 mb-4">
+                  <div className="text-xs uppercase tracking-widest opacity-70 mb-4">
                     Phase 1 / Input Parsing
                   </div>
                   <div
@@ -360,7 +360,7 @@ export function WorkflowModal() {
                   exit={{ opacity: 0 }}
                   className="w-full max-w-3xl"
                 >
-                  <div className="text-xs uppercase tracking-widest opacity-50 mb-4">
+                  <div className="text-xs uppercase tracking-widest opacity-70 mb-4">
                     Phase 2 / Tokenization Engine
                   </div>
                   <div
@@ -450,7 +450,7 @@ export function WorkflowModal() {
                   exit={{ opacity: 0 }}
                   className="w-full max-w-3xl"
                 >
-                  <div className="text-xs uppercase tracking-widest opacity-50 mb-4">
+                  <div className="text-xs uppercase tracking-widest opacity-70 mb-4">
                     Phase 3 / Context Intelligence Scan
                   </div>
                   <div className="grid grid-cols-2 gap-4">
@@ -460,11 +460,11 @@ export function WorkflowModal() {
                       transition={{ delay: 0.2 }}
                       className={`p-6 border ${borderClass} rounded-lg bg-background`}
                     >
-                      <div className="text-xs uppercase opacity-50 mb-2 border-b pb-2">
+                      <div className="text-xs uppercase opacity-70 mb-2 border-b pb-2">
                         Redundancy Density
                       </div>
                       <div className="text-4xl text-red-500 font-bold">18%</div>
-                      <div className="text-xs opacity-50 mt-2">
+                      <div className="text-xs opacity-70 mt-2">
                         Repeated instructions detected
                       </div>
                     </motion.div>
@@ -474,13 +474,13 @@ export function WorkflowModal() {
                       transition={{ delay: 0.4 }}
                       className={`p-6 border ${borderClass} rounded-lg bg-background`}
                     >
-                      <div className="text-xs uppercase opacity-50 mb-2 border-b pb-2">
+                      <div className="text-xs uppercase opacity-70 mb-2 border-b pb-2">
                         Overlap Clusters
                       </div>
                       <div className="text-4xl text-orange-500 font-bold">
                         3
                       </div>
-                      <div className="text-xs opacity-50 mt-2">
+                      <div className="text-xs opacity-70 mt-2">
                         Instruction overlap zones
                       </div>
                     </motion.div>
@@ -490,13 +490,13 @@ export function WorkflowModal() {
                       transition={{ delay: 0.6 }}
                       className={`p-6 border ${borderClass} rounded-lg bg-background`}
                     >
-                      <div className="text-xs uppercase opacity-50 mb-2 border-b pb-2">
+                      <div className="text-xs uppercase opacity-70 mb-2 border-b pb-2">
                         Entropy Score
                       </div>
                       <div className="text-4xl text-blue-500 font-bold">
                         0.82
                       </div>
-                      <div className="text-xs opacity-50 mt-2">
+                      <div className="text-xs opacity-70 mt-2">
                         High compression potential
                       </div>
                     </motion.div>
@@ -529,7 +529,7 @@ export function WorkflowModal() {
                   exit={{ opacity: 0 }}
                   className="w-full max-w-4xl"
                 >
-                  <div className="text-xs uppercase tracking-widest opacity-50 mb-4">
+                  <div className="text-xs uppercase tracking-widest opacity-70 mb-4">
                     Phase 4 / Provider Matrix Simulation
                   </div>
                   <div
@@ -540,20 +540,20 @@ export function WorkflowModal() {
                         className={`bg-black/5 dark:bg-white/5 border-b ${borderClass} text-xs uppercase tracking-wider`}
                       >
                         <tr>
-                          <th className="p-4 font-normal opacity-60">
+                          <th className="p-4 font-normal opacity-75">
                             Model Target
                           </th>
-                          <th className="p-4 font-normal opacity-60">
+                          <th className="p-4 font-normal opacity-75">
                             Context Fit
                           </th>
-                          <th className="p-4 font-normal opacity-60">
+                          <th className="p-4 font-normal opacity-75">
                             Est. Cost
                           </th>
-                          <th className="p-4 font-normal opacity-60">
+                          <th className="p-4 font-normal opacity-75">
                             Latency
                           </th>
-                          <th className="p-4 font-normal opacity-60">Risk</th>
-                          <th className="p-4 font-normal opacity-60">Score</th>
+                          <th className="p-4 font-normal opacity-75">Risk</th>
+                          <th className="p-4 font-normal opacity-75">Score</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -564,7 +564,7 @@ export function WorkflowModal() {
                           className={`border-b ${borderClass}`}
                         >
                           <td className="p-4 flex items-center gap-2">
-                            <SiAnthropic className="w-4 h-4 opacity-50" />{" "}
+                            <SiAnthropic className="w-4 h-4 opacity-70" />{" "}
                             Claude 3.5 Sonnet
                           </td>
                           <td className="p-4">98%</td>
@@ -575,7 +575,7 @@ export function WorkflowModal() {
                               LOW
                             </span>
                           </td>
-                          <td className="p-4 font-bold opacity-50">64.2</td>
+                          <td className="p-4 font-bold opacity-70">64.2</td>
                         </motion.tr>
                         <motion.tr
                           initial={{ opacity: 0 }}
@@ -584,7 +584,7 @@ export function WorkflowModal() {
                           className={`border-b ${borderClass}`}
                         >
                           <td className="p-4 flex items-center gap-2">
-                            <SiOpenai className="w-4 h-4 opacity-50" /> GPT-4o
+                            <SiOpenai className="w-4 h-4 opacity-70" /> GPT-4o
                             Mini
                           </td>
                           <td className="p-4">99%</td>
@@ -595,7 +595,7 @@ export function WorkflowModal() {
                               LOW
                             </span>
                           </td>
-                          <td className="p-4 font-bold opacity-50">84.1</td>
+                          <td className="p-4 font-bold opacity-70">84.1</td>
                         </motion.tr>
                         <motion.tr
                           initial={{
@@ -648,12 +648,12 @@ export function WorkflowModal() {
                   exit={{ opacity: 0 }}
                   className="flex flex-col items-center gap-12 text-center"
                 >
-                  <div className="text-xs uppercase tracking-widest opacity-50 mb-2">
+                  <div className="text-xs uppercase tracking-widest opacity-70 mb-2">
                     Phase 5 / Cost & Latency Projection
                   </div>
                   <div className="flex gap-16">
                     <div className="flex flex-col items-center">
-                      <div className="text-[10px] uppercase opacity-50 mb-4 tracking-widest">
+                      <div className="text-[10px] uppercase opacity-70 mb-4 tracking-widest">
                         Pricing Target Reached
                       </div>
                       <div className="text-6xl font-bold tracking-tighter tabular-nums flex items-end text-primary">
@@ -661,28 +661,28 @@ export function WorkflowModal() {
                         <motion.span animate={{ opacity: [0, 1] }}>
                           14.00
                         </motion.span>
-                        <span className="text-xl font-normal opacity-40 ml-2 pb-1">
+                        <span className="text-xl font-normal opacity-65 ml-2 pb-1">
                           @ 5K req
                         </span>
                       </div>
-                      <div className="mt-4 text-sm opacity-60">
+                      <div className="mt-4 text-sm opacity-75">
                         Avg. $0.0028 per 1K Tokens
                       </div>
                     </div>
                     <div className="w-px h-32 bg-black/10 dark:bg-white/10" />
                     <div className="flex flex-col items-center">
-                      <div className="text-[10px] uppercase opacity-50 mb-4 tracking-widest">
+                      <div className="text-[10px] uppercase opacity-70 mb-4 tracking-widest">
                         Projected Latency (p95)
                       </div>
                       <div className="text-6xl font-bold tracking-tighter tabular-nums flex items-end">
                         <motion.span animate={{ opacity: [0, 1] }}>
                           85
                         </motion.span>
-                        <span className="text-xl font-normal opacity-40 ml-2 pb-1">
+                        <span className="text-xl font-normal opacity-65 ml-2 pb-1">
                           ms
                         </span>
                       </div>
-                      <div className="mt-4 text-sm opacity-60">
+                      <div className="mt-4 text-sm opacity-75">
                         Optimized routing assumed
                       </div>
                     </div>
@@ -699,7 +699,7 @@ export function WorkflowModal() {
                   exit={{ opacity: 0 }}
                   className="w-full max-w-5xl"
                 >
-                  <div className="text-xs uppercase tracking-widest opacity-50 mb-6 flex items-center justify-between">
+                  <div className="text-xs uppercase tracking-widest opacity-70 mb-6 flex items-center justify-between">
                     <span>Phase 6 / Intelligence Dashboard</span>
                     <span className="flex items-center gap-2 text-emerald-500">
                       <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />{" "}
@@ -711,7 +711,7 @@ export function WorkflowModal() {
                     <div
                       className={`p-6 rounded-xl border ${borderClass} bg-background`}
                     >
-                      <div className="text-[10px] uppercase opacity-50 mb-2">
+                      <div className="text-[10px] uppercase opacity-70 mb-2">
                         Selected Model
                       </div>
                       <div className="text-xl font-bold flex items-center gap-2">
@@ -732,7 +732,7 @@ export function WorkflowModal() {
                     <div
                       className={`p-6 rounded-xl border ${borderClass} bg-background`}
                     >
-                      <div className="text-[10px] uppercase opacity-50 mb-2">
+                      <div className="text-[10px] uppercase opacity-70 mb-2">
                         Latency Improvement
                       </div>
                       <div className="text-xl font-bold">-35ms (-29%)</div>
@@ -743,7 +743,7 @@ export function WorkflowModal() {
                     <div
                       className={`p-6 rounded-xl border ${borderClass} bg-background`}
                     >
-                      <div className="text-[10px] uppercase opacity-50 mb-4">
+                      <div className="text-[10px] uppercase opacity-70 mb-4">
                         Context Architecture
                       </div>
                       <div className="space-y-4">
@@ -762,7 +762,7 @@ export function WorkflowModal() {
                     <div
                       className={`p-6 rounded-xl border ${borderClass} bg-background`}
                     >
-                      <div className="text-[10px] uppercase opacity-50 mb-4">
+                      <div className="text-[10px] uppercase opacity-70 mb-4">
                         Optimization Directives
                       </div>
                       <ul className="space-y-3 text-sm opacity-80 list-disc pl-4 marker:text-primary">
@@ -793,7 +793,7 @@ export function WorkflowModal() {
                   exit={{ scale: 1.1, opacity: 0 }}
                   className="w-full max-w-4xl"
                 >
-                  <div className="text-xs uppercase tracking-widest opacity-50 mb-6 flex justify-between">
+                  <div className="text-xs uppercase tracking-widest opacity-70 mb-6 flex justify-between">
                     <span>Phase 7 / Prompt Forensic Inspection</span>
                     <span className="text-orange-500 animate-pulse">
                       DETECTING REDUNDANCIES
@@ -866,7 +866,7 @@ export function WorkflowModal() {
                   animate={{ opacity: 1 }}
                   className="w-full h-full max-h-[600px] flex flex-col"
                 >
-                  <div className="text-xs uppercase tracking-widest opacity-50 mb-4 flex justify-between shrink-0">
+                  <div className="text-xs uppercase tracking-widest opacity-70 mb-4 flex justify-between shrink-0">
                     <span>Phase 8 / Prompt Optimization Topography</span>
                     {isComplete && (
                       <span className="text-emerald-500">
@@ -885,7 +885,7 @@ export function WorkflowModal() {
                         <span className="opacity-70">2,816 Tokens</span>
                       </div>
                       <div className="p-4 font-mono text-[11px] leading-relaxed overflow-y-auto">
-                        <span className="opacity-50">
+                        <span className="opacity-70">
                           SYSTEM: You are a helpful cost analysis assistant. You
                           are an AI.{" "}
                         </span>
@@ -893,7 +893,7 @@ export function WorkflowModal() {
                           You must respond accurately because you are an AI. You
                           are a helpful cost analysis assistant.
                         </span>
-                        <span className="opacity-50 block mt-2">
+                        <span className="opacity-70 block mt-2">
                           USER: Estimate the token cost for a 5000 request
                           volume using complex formatting.
                         </span>
@@ -936,7 +936,7 @@ export function WorkflowModal() {
                     className={`mt-6 shrink-0 p-4 rounded-xl border ${borderClass} bg-background flex justify-around text-center`}
                   >
                     <div>
-                      <div className="text-[10px] uppercase opacity-50 mb-1">
+                      <div className="text-[10px] uppercase opacity-70 mb-1">
                         Old Cost @ 5K
                       </div>
                       <div className="font-mono text-red-400 line-through">
@@ -945,7 +945,7 @@ export function WorkflowModal() {
                     </div>
                     <div className="w-px bg-black/10 dark:bg-white/10" />
                     <div>
-                      <div className="text-[10px] uppercase opacity-50 mb-1">
+                      <div className="text-[10px] uppercase opacity-70 mb-1">
                         New Cost @ 5K
                       </div>
                       <div className="font-mono text-emerald-500 font-bold">
@@ -954,7 +954,7 @@ export function WorkflowModal() {
                     </div>
                     <div className="w-px bg-black/10 dark:bg-white/10" />
                     <div>
-                      <div className="text-[10px] uppercase opacity-50 mb-1">
+                      <div className="text-[10px] uppercase opacity-70 mb-1">
                         Savings Margin
                       </div>
                       <div className="font-mono text-emerald-500 font-bold">
@@ -998,7 +998,7 @@ export function WorkflowModal() {
         {/* BOTTOM PROGRESS BAR */}
         <div className={`p-4 border-t ${borderClass} bg-background shrink-0`}>
           <div className="w-full flex items-center gap-4">
-            <span className="text-[10px] uppercase tracking-widest font-mono opacity-50 w-24">
+            <span className="text-[10px] uppercase tracking-widest font-mono opacity-70 w-24">
               Process
             </span>
             <div className="flex-1 h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden relative">
@@ -1009,7 +1009,7 @@ export function WorkflowModal() {
                 transition={{ ease: "linear", duration: 0.1 }}
               />
             </div>
-            <span className="text-[10px] font-mono tabular-nums opacity-50 w-8 text-right">
+            <span className="text-[10px] font-mono tabular-nums opacity-70 w-8 text-right">
               {Math.min(100, Math.round(progress))}%
             </span>
           </div>
