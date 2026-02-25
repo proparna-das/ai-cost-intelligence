@@ -73,17 +73,20 @@ export type AppTheme = {
   heroSecondaryBtn: string;
 };
 
+type ThemeMode = "light" | "dark";
+
 type ThemeContextType = {
   isDark: boolean;
+  activeTheme: ThemeMode;
   toggleTheme: () => void;
   theme: AppTheme;
 };
 
 /* ─────────────────────────────────────────────
-   Build theme object from isDark flag
+   Build theme object from activeTheme flag
 ───────────────────────────────────────────── */
-function buildTheme(isDark: boolean): AppTheme {
-  const light = !isDark;
+function buildTheme(activeTheme: ThemeMode): AppTheme {
+  const isDark = activeTheme === "dark";
 
   return {
     /* ---------- Backgrounds ---------- */
@@ -139,9 +142,9 @@ function buildTheme(isDark: boolean): AppTheme {
 
     dropdownPanel: isDark
       ? [
-          "bg-[#18181b]", // near-black, not pure — avoids harshness
-          "border border-white/10", // hairline border, barely there
-          "rounded-xl", // soft corners
+          "bg-[#18181b]",
+          "border border-white/10",
+          "rounded-xl",
           "shadow-[0_8px_30px_rgba(0,0,0,0.45),0_2px_8px_rgba(0,0,0,0.3)]",
           "p-1.5 overflow-hidden",
         ].join(" ")
@@ -248,56 +251,57 @@ function buildTheme(isDark: boolean): AppTheme {
 ───────────────────────────────────────────── */
 const ThemeContext = createContext<ThemeContextType>({
   isDark: false,
+  activeTheme: "light",
   toggleTheme: () => {},
-  theme: buildTheme(false),
+  theme: buildTheme("light"),
 });
 
 /* ─────────────────────────────────────────────
    Provider
 ───────────────────────────────────────────── */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  /**
-   * Read the current dark-class from <html> as the INITIAL state.
-   *
-   * Why: On the server isDark is always false (no localStorage).
-   * layout.tsx injects an inline <script> that applies `dark` to <html>
-   * BEFORE React hydrates, so by the time React runs useState() on the
-   * client the class is already correct. Reading it here makes the
-   * initial client render match SSR (both false) while subsequent
-   * renders pick up the real preference without a second useEffect re-render.
-   * This keeps Radix UI's internal ID counter stable → no hydration mismatch.
-   */
-  const [isDark, setIsDark] = useState(false);
+  const [activeTheme, setActiveTheme] = useState<ThemeMode>("light");
 
-  // One-time sync on mount — reads the class set by the inline script.
   useEffect(() => {
-    const alreadyDark = document.documentElement.classList.contains("dark");
-    setIsDark(alreadyDark);
+    const isHtmlDark = document.documentElement.classList.contains("dark");
+    if (isHtmlDark) {
+      setActiveTheme("dark");
+    } else {
+      setActiveTheme("light");
+    }
   }, []);
 
   const toggleTheme = () => {
-    const update = () => {
-      setIsDark((prev) => {
-        const next = !prev;
-        document.documentElement.classList.toggle("dark", next);
-        localStorage.setItem("theme", next ? "dark" : "light");
-        return next;
-      });
+    const nextMode = activeTheme === "dark" ? "light" : "dark";
+
+    const applyTheme = (mode: ThemeMode) => {
+      setActiveTheme(mode);
+      document.documentElement.classList.remove("light", "dark");
+      if (mode !== "light") {
+        document.documentElement.classList.add(mode);
+      }
+      localStorage.setItem("theme", mode);
     };
 
-    // Toggle with magic View Transition if supported
     if (typeof document !== "undefined" && "startViewTransition" in document) {
-      // @ts-ignore - View Transitions API is still new in TS types
-      document.startViewTransition(update);
+      // @ts-ignore
+      document.startViewTransition(() => applyTheme(nextMode));
     } else {
-      update();
+      applyTheme(nextMode);
     }
   };
 
-  const theme = useMemo(() => buildTheme(isDark), [isDark]);
+  const theme = useMemo(() => buildTheme(activeTheme), [activeTheme]);
 
   return (
-    <ThemeContext.Provider value={{ isDark, toggleTheme, theme }}>
+    <ThemeContext.Provider
+      value={{
+        isDark: activeTheme === "dark",
+        activeTheme,
+        toggleTheme,
+        theme,
+      }}
+    >
       {children}
     </ThemeContext.Provider>
   );

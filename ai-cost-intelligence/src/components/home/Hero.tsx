@@ -8,7 +8,7 @@ import { useTheme } from "@/context/ThemeContext";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { WorkflowModal } from "@/components/home/WorkflowModal";
+import { WorkflowModalSpeech } from "@/components/home/WorkflowModalWithSpeech";
 
 import { useCurrency } from "@/context/CurrencyContext";
 
@@ -111,7 +111,7 @@ export const Hero = () => {
             </Badge>
           </div>
           <div className="ml-2">
-            <WorkflowModal />
+            <WorkflowModalSpeech />
           </div>
 
           <h1

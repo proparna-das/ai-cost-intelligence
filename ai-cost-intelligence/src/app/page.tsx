@@ -1,3 +1,4 @@
+import { FloatingAudioPlayer } from "@/components/home/FloatingAudioPlayer";
 import { Hero } from "@/components/home/Hero";
 import { FeatureCards } from "@/components/home/FeatureCards";
 import { WhatItAnalyzes } from "@/components/home/WhatItAnalyzes";
@@ -12,6 +13,7 @@ export default function Home() {
   return (
     <main className="bg-background text-foreground">
       <Hero />
+      <FloatingAudioPlayer />
       <FeatureCards />
       <WhatItAnalyzes />
       <PunchLineLoop />
