@@ -49,7 +49,7 @@ export const FinalCTA = () => {
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
           className={`text-[15px] sm:text-[16px] leading-relaxed mb-10 ${
-            isDark ? "text-white/45" : "text-black/50"
+            isDark ? "text-white/90" : "text-black/75"
           }`}
         >
           Understand token usage, model cost, and scaling impact in seconds.
@@ -79,7 +79,7 @@ export const FinalCTA = () => {
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
           className={`mt-6 font-mono text-[11px] tracking-[0.12em] uppercase ${
-            isDark ? "text-white/20" : "text-black/25"
+            isDark ? "text-white/80" : "text-black/60"
           }`}
         >
           No login required. No data stored.

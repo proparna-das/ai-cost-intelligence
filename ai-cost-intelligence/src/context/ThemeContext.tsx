@@ -221,25 +221,25 @@ function buildTheme(isDark: boolean): AppTheme {
     /* ---------- Hero section ---------- */
     heroBg: isDark ? "bg-[#0c0c0c]" : "bg-white",
     heroHeading: isDark ? "text-white" : "text-[#0a0a0a]",
-    heroSub: isDark ? "text-white/55" : "text-gray-500",
-    heroTrust: isDark ? "text-white/25" : "text-gray-400",
+    heroSub: isDark ? "text-white/80" : "text-gray-500",
+    heroTrust: isDark ? "text-white/80" : "text-gray-400",
 
     // Panel is always dark — terminal/code-editor aesthetic
     heroPanel: "bg-[#0a0a0a] border border-white/10",
     heroPanelHeader: "border-b border-white/6",
     heroPanelGrid: "bg-white/5", // grid divider color
-    heroPanelLabel: "text-white/30",
+    heroPanelLabel: "text-white/60",
     heroPanelValue: "text-white",
     heroPanelFooter: "border-t border-white/6",
-    heroPanelMeta: "text-white/25",
-    heroPanelSub: "text-white/50",
+    heroPanelMeta: "text-white/80",
+    heroPanelSub: "text-white/80",
 
     heroPrimaryBtn: isDark
       ? "bg-white text-black hover:bg-gray-100"
       : "bg-black text-white hover:bg-gray-900",
     heroSecondaryBtn: isDark
-      ? "border border-white/20 text-white/75 hover:border-white/45 hover:text-white bg-transparent"
-      : "border border-black/20 text-black/70 hover:border-black/50 hover:text-black bg-transparent",
+      ? "border border-white/20 text-white/90 hover:border-white/45 hover:text-white bg-transparent"
+      : "border border-black/20 text-black/90 hover:border-black/50 hover:text-black bg-transparent",
   };
 }
 

@@ -211,7 +211,7 @@ function ModelChip({ model, isDark }: { model: Model; isDark: boolean }) {
       {/* Name */}
       <span
         className={`font-medium text-[13px] leading-none whitespace-nowrap ${
-          isDark ? "text-white/80" : "text-black/75"
+          isDark ? "text-white/95" : "text-black/90"
         }`}
       >
         {model.name}
@@ -220,7 +220,7 @@ function ModelChip({ model, isDark }: { model: Model; isDark: boolean }) {
       {/* Provider badge */}
       <span
         className={`font-mono text-[10px] tracking-[0.1em] uppercase leading-none hidden sm:inline-block ${
-          isDark ? "text-white/25" : "text-black/28"
+          isDark ? "text-white/80" : "text-black/60"
         }`}
       >
         {model.provider}
@@ -328,7 +328,7 @@ export function SupportedModels() {
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
             className={`font-mono text-[10.5px] tracking-[0.22em] uppercase mb-4 ${
-              isDark ? "text-white/25" : "text-black/28"
+              isDark ? "text-white/80" : "text-black/60"
             }`}
           >
             Section 03 — Coverage
@@ -352,7 +352,7 @@ export function SupportedModels() {
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
             className={`text-[14px] sm:text-[14.5px] leading-[1.8] max-w-[480px] mx-auto ${
-              isDark ? "text-white/40" : "text-black/45"
+              isDark ? "text-white/90" : "text-black/75"
             }`}
           >
             Pricing-accurate cost analysis and tokenization for 20+
@@ -380,7 +380,7 @@ export function SupportedModels() {
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
           className={`text-center mt-10 font-mono text-[11px] tracking-[0.14em] ${
-            isDark ? "text-white/20" : "text-black/25"
+            isDark ? "text-white/80" : "text-black/60"
           }`}
         >
           And more — pricing data updated regularly

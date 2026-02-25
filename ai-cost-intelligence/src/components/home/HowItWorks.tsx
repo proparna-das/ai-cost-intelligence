@@ -51,14 +51,14 @@ function Step1Visual({ isDark }: { isDark: boolean }) {
           }`}
         >
           <span
-            className={`shrink-0 leading-relaxed ${isDark ? "text-white/35" : "text-black/35"}`}
+            className={`shrink-0 leading-relaxed ${isDark ? "text-white/65" : "text-black/65"}`}
           >
             {f.label}
           </span>
           <span
             className={`text-right leading-relaxed truncate max-w-[140px] ${
               f.mono ? "font-mono" : ""
-            } ${isDark ? "text-white/70" : "text-black/65"}`}
+            } ${isDark ? "text-white/90" : "text-black/85"}`}
           >
             {f.value}
           </span>
@@ -94,8 +94,8 @@ function Step2Visual({ isDark }: { isDark: boolean }) {
         <p
           className={`px-4 py-2 border-b text-[9.5px] tracking-[0.18em] uppercase ${
             isDark
-              ? "border-white/[0.06] text-white/25"
-              : "border-black/[0.05] text-black/28"
+              ? "border-white/[0.06] text-white/80"
+              : "border-black/[0.05] text-black/60"
           }`}
         >
           Tokens
@@ -111,11 +111,11 @@ function Step2Visual({ isDark }: { isDark: boolean }) {
                 : ""
             }`}
           >
-            <span className={isDark ? "text-white/40" : "text-black/40"}>
+            <span className={isDark ? "text-white/90" : "text-black/90"}>
               {r.k}
             </span>
             <span
-              className={`tabular-nums ${isDark ? "text-white/75" : "text-black/70"}`}
+              className={`tabular-nums ${isDark ? "text-white/90" : "text-black/90"}`}
             >
               {r.v}
             </span>
@@ -134,8 +134,8 @@ function Step2Visual({ isDark }: { isDark: boolean }) {
         <p
           className={`px-4 py-2 border-b text-[9.5px] tracking-[0.18em] uppercase ${
             isDark
-              ? "border-white/[0.06] text-white/25"
-              : "border-black/[0.05] text-black/28"
+              ? "border-white/[0.06] text-white/80"
+              : "border-black/[0.05] text-black/60"
           }`}
         >
           Cost
@@ -151,11 +151,11 @@ function Step2Visual({ isDark }: { isDark: boolean }) {
                 : ""
             }`}
           >
-            <span className={isDark ? "text-white/40" : "text-black/40"}>
+            <span className={isDark ? "text-white/90" : "text-black/90"}>
               {r.k}
             </span>
             <span
-              className={`tabular-nums ${isDark ? "text-white/75" : "text-black/70"}`}
+              className={`tabular-nums ${isDark ? "text-white/90" : "text-black/90"}`}
             >
               {formatPrice(r.v)}
             </span>
@@ -189,8 +189,8 @@ function Step3Visual({ isDark }: { isDark: boolean }) {
         <div
           className={`grid grid-cols-3 px-4 py-2 border-b text-[9.5px] tracking-[0.16em] uppercase ${
             isDark
-              ? "border-white/[0.06] text-white/25"
-              : "border-black/[0.05] text-black/28"
+              ? "border-white/[0.06] text-white/80"
+              : "border-black/[0.05] text-black/60"
           }`}
         >
           <span>Model</span>
@@ -208,16 +208,16 @@ function Step3Visual({ isDark }: { isDark: boolean }) {
                 : ""
             }`}
           >
-            <span className={isDark ? "text-white/55" : "text-black/55"}>
+            <span className={isDark ? "text-white/80" : "text-black/80"}>
               {r.model}
             </span>
             <span
-              className={`text-center tabular-nums ${isDark ? "text-white/70" : "text-black/65"}`}
+              className={`text-center tabular-nums ${isDark ? "text-white/90" : "text-black/85"}`}
             >
               {formatPrice(r.cost)}
             </span>
             <span
-              className={`text-right tabular-nums ${isDark ? "text-white/70" : "text-black/65"}`}
+              className={`text-right tabular-nums ${isDark ? "text-white/90" : "text-black/85"}`}
             >
               {formatPrice(r.monthly, 0)}
             </span>
@@ -235,12 +235,12 @@ function Step3Visual({ isDark }: { isDark: boolean }) {
       >
         <div className="flex items-center justify-between mb-2.5">
           <span
-            className={`text-[9.5px] font-mono tracking-[0.16em] uppercase ${isDark ? "text-white/25" : "text-black/28"}`}
+            className={`text-[9.5px] font-mono tracking-[0.16em] uppercase ${isDark ? "text-white/80" : "text-black/60"}`}
           >
             Requests / Day
           </span>
           <span
-            className={`text-[11px] font-mono tabular-nums ${isDark ? "text-white/65" : "text-black/60"}`}
+            className={`text-[11px] font-mono tabular-nums ${isDark ? "text-white/90" : "text-black/85"}`}
           >
             5,000
           </span>
@@ -264,7 +264,7 @@ function Step3Visual({ isDark }: { isDark: boolean }) {
           />
         </div>
         <div
-          className={`flex justify-between mt-1.5 text-[9px] font-mono ${isDark ? "text-white/18" : "text-black/22"}`}
+          className={`flex justify-between mt-1.5 text-[9px] font-mono ${isDark ? "text-white/45" : "text-black/55"}`}
         >
           <span>0</span>
           <span>50,000</span>
@@ -325,7 +325,7 @@ export function HowItWorks() {
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
             className={`font-mono text-[10.5px] tracking-[0.22em] uppercase mb-4 ${
-              isDark ? "text-white/25" : "text-black/28"
+              isDark ? "text-white/80" : "text-black/60"
             }`}
           >
             Section 04 — Process
@@ -349,7 +349,7 @@ export function HowItWorks() {
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
             className={`text-[14px] sm:text-[14.5px] leading-[1.8] max-w-[440px] mx-auto ${
-              isDark ? "text-white/40" : "text-black/45"
+              isDark ? "text-white/90" : "text-black/75"
             }`}
           >
             Three deterministic steps from prompt configuration to deployment
@@ -377,7 +377,7 @@ export function HowItWorks() {
               {/* step number */}
               <span
                 className={`font-mono text-[11px] tracking-[0.22em] uppercase ${
-                  isDark ? "text-white/20" : "text-black/22"
+                  isDark ? "text-white/80" : "text-black/55"
                 }`}
               >
                 Step {step.number}
@@ -395,7 +395,7 @@ export function HowItWorks() {
               {/* description */}
               <p
                 className={`mt-2.5 text-[13.5px] leading-[1.75] ${
-                  isDark ? "text-white/45" : "text-black/50"
+                  isDark ? "text-white/90" : "text-black/75"
                 }`}
               >
                 {step.description}
@@ -419,7 +419,7 @@ export function HowItWorks() {
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
           className={`text-center mt-14 font-mono text-[11.5px] tracking-[0.12em] max-w-[500px] mx-auto leading-relaxed ${
-            isDark ? "text-white/22" : "text-black/28"
+            isDark ? "text-white/50" : "text-black/60"
           }`}
         >
           All calculations are deterministic. No AI inference is used during

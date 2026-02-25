@@ -1,10 +1,21 @@
 import "./globals.css";
-import { Montserrat } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { CurrencyProvider } from "@/context/CurrencyContext";
+import { SessionAuthProvider } from "@/context/SessionAuthProvider";
+import { Header } from "@/components/home/Header";
 import type { Metadata } from "next";
 
-const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-sans" });
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  weight: ["400", "500", "600", "700", "800"],
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-code",
+  weight: ["400", "500", "600", "700"],
+});
 
 export const metadata: Metadata = {
   title: "Zypro — AI Cost Intelligence",
@@ -49,14 +60,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={montserrat.variable} suppressHydrationWarning>
+    <html lang="en" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
         {/* Apply dark class before first paint — eliminates FOUT and hydration mismatch */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="font-sans bg-background text-foreground antialiased">
         <CurrencyProvider>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <SessionAuthProvider>
+              <Header />
+              {children}
+            </SessionAuthProvider>
+          </ThemeProvider>
         </CurrencyProvider>
       </body>
     </html>

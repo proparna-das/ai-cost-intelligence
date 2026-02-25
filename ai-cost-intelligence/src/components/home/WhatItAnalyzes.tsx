@@ -112,11 +112,11 @@ function MonoTable({
               : ""
           }`}
         >
-          <span className={isDark ? "text-white/40" : "text-black/40"}>
+          <span className={isDark ? "text-white/90" : "text-black/90"}>
             {r.key}
           </span>
           <span
-            className={`tabular-nums ${isDark ? "text-white/85" : "text-black/80"}`}
+            className={`tabular-nums ${isDark ? "text-white/85" : "text-black/90"}`}
           >
             {r.isCurrency ? formatPrice(r.val) : r.val}
           </span>
@@ -152,7 +152,7 @@ function AnalysisBlock({
     >
       <p
         className={`text-[11px] font-mono tracking-[0.16em] uppercase mb-1.5 ${
-          isDark ? "text-white/35" : "text-black/35"
+          isDark ? "text-white/65" : "text-black/65"
         }`}
       >
         {block.id}
@@ -166,7 +166,7 @@ function AnalysisBlock({
       </h3>
       <p
         className={`text-[13px] leading-[1.75] ${
-          isDark ? "text-white/45" : "text-black/50"
+          isDark ? "text-white/90" : "text-black/75"
         }`}
       >
         {block.description}
@@ -189,7 +189,7 @@ function CardSection({
 }) {
   return (
     <div>
-      <p className="font-mono text-[9.5px] tracking-[0.22em] uppercase mb-2.5 text-black/35">
+      <p className="font-mono text-[9.5px] tracking-[0.22em] uppercase mb-2.5 text-black/65">
         {label}
       </p>
       <div className="rounded-lg border border-black/8 overflow-hidden">
@@ -200,8 +200,8 @@ function CardSection({
               i < rows.length - 1 ? "border-b border-black/[0.07]" : ""
             } bg-white/50`}
           >
-            <span className="text-black/40">{r.key}</span>
-            <span className="tabular-nums text-black/80">
+            <span className="text-black/90">{r.key}</span>
+            <span className="tabular-nums text-black/90">
               {r.isCurrency ? formatPrice(r.val) : r.val}
             </span>
           </div>
@@ -236,7 +236,7 @@ export function WhatItAnalyzes() {
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
               className={`font-mono text-[10.5px] tracking-[0.22em] uppercase mb-5 ${
-                isDark ? "text-white/25" : "text-black/30"
+                isDark ? "text-white/80" : "text-black/60"
               }`}
             >
               Section 02 — Capabilities
@@ -262,7 +262,7 @@ export function WhatItAnalyzes() {
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
               className={`text-[14.5px] leading-[1.85] max-w-[520px] mb-10 ${
-                isDark ? "text-white/45" : "text-black/50"
+                isDark ? "text-white/90" : "text-black/75"
               }`}
             >
               This utility evaluates token usage, context limits, and deployment
@@ -319,11 +319,11 @@ export function WhatItAnalyzes() {
                       ),
                     )}
                   </div>
-                  <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-black/50 ml-1">
+                  <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-black/75 ml-1">
                     analysis-output.json
                   </span>
                 </div>
-                <span className="font-mono text-[9.5px] tracking-[0.14em] uppercase text-black/35">
+                <span className="font-mono text-[9.5px] tracking-[0.14em] uppercase text-black/65">
                   v1.0.0
                 </span>
               </div>
@@ -337,10 +337,10 @@ export function WhatItAnalyzes() {
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-black/35">
+                  <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-black/65">
                     Model
                   </span>
-                  <span className="font-mono text-[11.5px] tracking-wide text-black/75 font-medium">
+                  <span className="font-mono text-[11.5px] tracking-wide text-black/90 font-medium">
                     GPT-4o
                   </span>
                 </div>
@@ -376,10 +376,10 @@ export function WhatItAnalyzes() {
                     : "border-black/[0.06] bg-white"
                 }`}
               >
-                <span className="font-mono text-[9px] tracking-[0.2em] uppercase text-black/30">
+                <span className="font-mono text-[9px] tracking-[0.2em] uppercase text-black/60">
                   Computed
                 </span>
-                <span className="font-mono text-[9.5px] tracking-wide text-black/45">
+                <span className="font-mono text-[9.5px] tracking-wide text-black/75">
                   deterministic · no inference
                 </span>
               </div>
@@ -388,7 +388,7 @@ export function WhatItAnalyzes() {
             {/* Below card — small note */}
             <p
               className={`mt-4 font-mono text-[10.5px] tracking-[0.12em] text-center ${
-                isDark ? "text-white/18" : "text-black/25"
+                isDark ? "text-white/45" : "text-black/60"
               }`}
             >
               Sample output — actual values reflect your prompt

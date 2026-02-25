@@ -1,0 +1,197 @@
+[
+  {
+    "id": "gemini-2.5-flash",
+    "name": "Gemini 2.5 Flash",
+    "provider": "Google Vertex AI",
+    "api_style": "vertex",
+    "type": "multimodal",
+    "context_window": 1048576,
+    "parameters": {
+      "temperature": {
+        "supported": true,
+        "default": 1.0,
+        "min": 0.0,
+        "max": 2.0,
+        "source": "official"
+      },
+      "top_p": {
+        "supported": true,
+        "default": 0.95,
+        "min": 0.0,
+        "max": 1.0,
+        "source": "official"
+      },
+      "top_k": {
+        "supported": true,
+        "default": 64,
+        "min": 1,
+        "max": 100,
+        "source": "official"
+      },
+      "max_tokens": {
+        "supported": true,
+        "default": 65535,
+        "source": "official"
+      },
+      "stop_sequences": {
+        "supported": true,
+        "default": null,
+        "source": "official"
+      },
+      "structured_output": {
+        "supported": true
+      }
+    },
+    "modalities": {
+      "text": true,
+      "image": true,
+      "audio": true,
+      "video": true
+    }
+  },
+
+  {
+    "id": "gpt-4o",
+    "name": "GPT-4o",
+    "provider": "OpenAI",
+    "api_style": "openai",
+    "type": "multimodal",
+    "context_window": 128000,
+    "parameters": {
+      "temperature": {
+        "supported": true,
+        "default": 1.0,
+        "min": 0.0,
+        "max": 2.0,
+        "source": "official"
+      },
+      "top_p": {
+        "supported": true,
+        "default": 1.0,
+        "min": 0.0,
+        "max": 1.0,
+        "source": "official"
+      },
+      "top_k": {
+        "supported": false
+      },
+      "max_tokens": {
+        "supported": true,
+        "default": null,
+        "source": "official"
+      },
+      "stop_sequences": {
+        "supported": true,
+        "default": null,
+        "source": "official"
+      },
+      "structured_output": {
+        "supported": true
+      }
+    },
+    "modalities": {
+      "text": true,
+      "image": true,
+      "audio": true,
+      "video": false
+    }
+  },
+
+  {
+    "id": "qwen-2.5-vl-7b-instruct",
+    "name": "Qwen 2.5 VL 7B Instruct",
+    "provider": "Qwen / OpenRouter",
+    "api_style": "openai-compatible",
+    "type": "vision-language",
+    "context_window": 32768,
+    "parameters": {
+      "temperature": {
+        "supported": true,
+        "default": null,
+        "min": 0.0,
+        "max": 2.0,
+        "source": "undocumented"
+      },
+      "top_p": {
+        "supported": true,
+        "default": null,
+        "min": 0.0,
+        "max": 1.0,
+        "source": "undocumented"
+      },
+      "top_k": {
+        "supported": true,
+        "default": null,
+        "source": "undocumented"
+      },
+      "max_tokens": {
+        "supported": true,
+        "default": null,
+        "source": "undocumented"
+      },
+      "stop_sequences": {
+        "supported": true,
+        "default": null,
+        "source": "undocumented"
+      },
+      "structured_output": {
+        "supported": true
+      }
+    },
+    "modalities": {
+      "text": true,
+      "image": true,
+      "audio": false,
+      "video": true
+    }
+  },
+
+  {
+    "id": "gemma-7b-instruct",
+    "name": "Gemma 7B Instruct",
+    "provider": "Google Model Garden",
+    "api_style": "deployment-dependent",
+    "type": "text",
+    "context_window": 8192,
+    "parameters": {
+      "temperature": {
+        "supported": true,
+        "default": null,
+        "min": 0.0,
+        "max": 2.0,
+        "source": "deployment-dependent"
+      },
+      "top_p": {
+        "supported": true,
+        "default": null,
+        "min": 0.0,
+        "max": 1.0,
+        "source": "deployment-dependent"
+      },
+      "top_k": {
+        "supported": true,
+        "default": null,
+        "source": "deployment-dependent"
+      },
+      "max_tokens": {
+        "supported": true,
+        "default": null,
+        "source": "deployment-dependent"
+      },
+      "stop_sequences": {
+        "supported": true,
+        "default": null,
+        "source": "deployment-dependent"
+      },
+      "structured_output": {
+        "supported": false
+      }
+    },
+    "modalities": {
+      "text": true,
+      "image": false,
+      "audio": false,
+      "video": false
+    }
+  }
+]
